@@ -1,0 +1,11 @@
+groups:
+  - name: pipeline
+    rules:
+      - alert: WorkerDown
+        expr: count(up{job="workers"} == 1) < 4
+        for: 30s
+      - alert: QueueBacklog
+        expr: rabbitmq_queue_messages_ready > 20
+        for: 2m
+      - alert: DeadLetterGrowing
+        expr: increase(batches_failed_total[10m]) > 0

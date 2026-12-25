@@ -1,0 +1,17 @@
+global:
+  scrape_interval: 15s
+rule_files:
+  - /etc/prometheus/rules.yml
+scrape_configs:
+  - job_name: workers
+    dns_sd_configs:
+      - names: [worker]
+        type: A
+        port: 8000
+  - job_name: rabbitmq
+    static_configs:
+      - targets: ["rabbitmq:15692"]
+  - job_name: pushgateway
+    honor_labels: true
+    static_configs:
+      - targets: ["pushgateway:9091"]

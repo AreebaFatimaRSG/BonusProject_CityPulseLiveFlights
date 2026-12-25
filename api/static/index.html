@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>City Pulse: Live Flights</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+  body { margin:0; padding:16px 24px; background:#0b1526; color:#e6edf7; font-family:Arial, sans-serif; }
+  header { display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap; }
+  h1 { margin:0; font-size:24px; color:#5cc8ff; }
+  header small { color:#9fb0c8; }
+  select { padding:8px 12px; background:#14233d; color:#fff; border:1px solid #2c4166; border-radius:8px; }
+  #status { color:#4ade80; }
+  .cards { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin:16px 0; }
+  .card { background:#14233d; border-radius:12px; padding:14px 18px; color:#9fb0c8; }
+  .card b { display:block; margin-top:6px; font-size:28px; color:#5cc8ff; }
+  #busy { padding:10px 16px; margin-bottom:12px; border-radius:8px; background:#14233d; }
+  #map { height:calc(100vh - 270px); min-height:320px; border-radius:12px; }
+</style>
+</head>
+<body>
+<header>
+  <div><h1>✈ CityPulse</h1><small>Live flights over <span id="title">Pakistan</span></small></div>
+  <select id="city"><option>All Pakistan</option></select>
+  <span id="status">● Connecting...</span>
+</header>
+<div class="cards">
+  <div class="card">Total flights received<b id="total">0</b></div>
+  <div class="card">Flights in display area<b id="count">0</b></div>
+  <div class="card">Flights in air<b id="air">0</b></div>
+  <div class="card">Avg altitude (ft)<b id="alt">-</b></div>
+</div>
+<div id="busy">Checking airports...</div>
+<div id="map"></div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+const LIMIT = 45;          // congestion limit
+const RADIUS = 200000;     // 200 km
+const CITIES = {
+  Lahore: [31.5216, 74.4036], Karachi: [24.9065, 67.1608], Islamabad: [33.5607, 72.8289],
+  Peshawar: [33.9939, 71.5146], Quetta: [30.2514, 66.9378], Multan: [30.2032, 71.4191]
+};
+const map = L.map('map').setView([30.5, 70], 5);
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+  {maxZoom: 10, attribution: '&copy; OpenStreetMap'}).addTo(map);
+const layer = L.layerGroup().addTo(map);
+const select = document.getElementById('city');
+Object.keys(CITIES).forEach(c => select.add(new Option(c)));
+let all = [];
+const set = (id, value) => document.getElementById(id).textContent = value;
+const near = (pos) => all.filter(f => map.distance(pos, [f.lat, f.lon]) <= RADIUS);
+
+function checkCongestion() {
+  const busy = Object.entries(CITIES)
+    .map(([city, pos]) => [city, near(pos).length])
+    .filter(([, n]) => n > LIMIT);
+  const box = document.getElementById('busy');
+  box.textContent = busy.length
+    ? '⚠ Congestion: ' + busy.map(([c, n]) => `${c} (${n} aircraft)`).join(', ')
+    : `No congestion (limit: ${LIMIT} aircraft within 200 km)`;
+  box.style.background = busy.length ? '#b91c1c' : '#14233d';
+}
+
+function draw() {
+  const center = CITIES[select.value];
+  const flights = center ? near(center) : all;
+  layer.clearLayers();
+  flights.forEach(f => {
+    L.circleMarker([f.lat, f.lon], {radius: 6, color: '#fff', weight: 1,
+        fillColor: f.on_ground ? '#888' : '#1d9bf0', fillOpacity: 1})
+      .bindPopup(`<b>${f.callsign || f.icao24}</b><br>Alt: ${f.altitude_ft ?? '-'} ft`
+        + `<br>Speed: ${f.speed_kmh ?? '-'} km/h<br>Heading: ${f.heading_compass ?? '-'}`
+        + `<br>Nearest: ${f.nearest_airport ?? '-'}`).addTo(layer);
+  });
+  const heights = flights.filter(f => !f.on_ground && f.altitude_ft != null).map(f => f.altitude_ft);
+  set('title', center ? select.value : 'Pakistan');
+  set('total', all.length);
+  set('count', flights.length);
+  set('air', flights.filter(f => !f.on_ground).length);
+  set('alt', heights.length ? Math.round(heights.reduce((a, b) => a + b, 0) / heights.length) : '-');
+  checkCongestion();
+}
+
+select.onchange = () => {
+  const center = CITIES[select.value];
+  map.setView(center || [30.5, 70], center ? 7 : 5);
+  draw();
+};
+
+function connect() {
+  const ws = new WebSocket(`ws://${location.host}/ws`);
+  ws.onopen = () => set('status', '● Connected');
+  ws.onmessage = e => { const m = JSON.parse(e.data); if (m.type === 'snapshot') { all = m.flights; draw(); } };
+  ws.onclose = () => { set('status', '● Reconnecting...'); setTimeout(connect, 3000); };
+}
+connect();
+</script>
+</body>
+</html>

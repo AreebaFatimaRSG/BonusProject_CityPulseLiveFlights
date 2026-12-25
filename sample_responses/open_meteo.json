@@ -1,0 +1,145 @@
+[
+  {
+    "latitude": 31.528997,
+    "longitude": 74.38995,
+    "generationtime_ms": 0.054836273193359375,
+    "utc_offset_seconds": 0,
+    "timezone": "GMT",
+    "timezone_abbreviation": "GMT",
+    "elevation": 217.0,
+    "current_units": {
+      "time": "iso8601",
+      "interval": "seconds",
+      "temperature_2m": "\u00b0C",
+      "wind_speed_10m": "km/h",
+      "cloud_cover": "%"
+    },
+    "current": {
+      "time": "2026-12-12T21:45",
+      "interval": 900,
+      "temperature_2m": 10.8,
+      "wind_speed_10m": 6.1,
+      "cloud_cover": 0
+    }
+  },
+  {
+    "latitude": 24.920912,
+    "longitude": 67.161285,
+    "generationtime_ms": 0.044226646423339844,
+    "utc_offset_seconds": 0,
+    "timezone": "GMT",
+    "timezone_abbreviation": "GMT",
+    "elevation": 24.0,
+    "location_id": 1,
+    "current_units": {
+      "time": "iso8601",
+      "interval": "seconds",
+      "temperature_2m": "\u00b0C",
+      "wind_speed_10m": "km/h",
+      "cloud_cover": "%"
+    },
+    "current": {
+      "time": "2026-12-12T21:45",
+      "interval": 900,
+      "temperature_2m": 16.1,
+      "wind_speed_10m": 5.2,
+      "cloud_cover": 0
+    }
+  },
+  {
+    "latitude": 33.56766,
+    "longitude": 72.82528,
+    "generationtime_ms": 0.0324249267578125,
+    "utc_offset_seconds": 0,
+    "timezone": "GMT",
+    "timezone_abbreviation": "GMT",
+    "elevation": 543.0,
+    "location_id": 2,
+    "current_units": {
+      "time": "iso8601",
+      "interval": "seconds",
+      "temperature_2m": "\u00b0C",
+      "wind_speed_10m": "km/h",
+      "cloud_cover": "%"
+    },
+    "current": {
+      "time": "2026-12-12T21:45",
+      "interval": 900,
+      "temperature_2m": 7.4,
+      "wind_speed_10m": 6.5,
+      "cloud_cover": 0
+    }
+  },
+  {
+    "latitude": 33.989452,
+    "longitude": 71.46068,
+    "generationtime_ms": 0.03170967102050781,
+    "utc_offset_seconds": 0,
+    "timezone": "GMT",
+    "timezone_abbreviation": "GMT",
+    "elevation": 357.0,
+    "location_id": 3,
+    "current_units": {
+      "time": "iso8601",
+      "interval": "seconds",
+      "temperature_2m": "\u00b0C",
+      "wind_speed_10m": "km/h",
+      "cloud_cover": "%"
+    },
+    "current": {
+      "time": "2026-12-12T21:45",
+      "interval": 900,
+      "temperature_2m": 5.3,
+      "wind_speed_10m": 4.3,
+      "cloud_cover": 0
+    }
+  },
+  {
+    "latitude": 30.263618,
+    "longitude": 66.92037,
+    "generationtime_ms": 0.029325485229492188,
+    "utc_offset_seconds": 0,
+    "timezone": "GMT",
+    "timezone_abbreviation": "GMT",
+    "elevation": 1588.0,
+    "location_id": 4,
+    "current_units": {
+      "time": "iso8601",
+      "interval": "seconds",
+      "temperature_2m": "\u00b0C",
+      "wind_speed_10m": "km/h",
+      "cloud_cover": "%"
+    },
+    "current": {
+      "time": "2026-12-12T21:45",
+      "interval": 900,
+      "temperature_2m": -0.2,
+      "wind_speed_10m": 0.8,
+      "cloud_cover": 0
+    }
+  },
+  {
+    "latitude": 30.193321,
+    "longitude": 71.36842,
+    "generationtime_ms": 0.030875205993652344,
+    "utc_offset_seconds": 0,
+    "timezone": "GMT",
+    "timezone_abbreviation": "GMT",
+    "elevation": 123.0,
+    "location_id": 5,
+    "current_units": {
+      "time": "iso8601",
+      "interval": "seconds",
+      "temperature_2m": "\u00b0C",
+      "wind_speed_10m": "km/h",
+      "cloud_cover": "%"
+    },
+    "current": {
+      "time": "2026-12-12T21:45",
+      "interval": 900,
+      "temperature_2m": 9.6,
+      "wind_speed_10m": 1.7,
+      "cloud_cover": 0
+    }
+  }
+]

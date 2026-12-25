@@ -1,0 +1,8 @@
+.env
+credentials.json
+Postman_Vault_Key*
+test_worker.py
+staging/
+inbox/
+.vscode/
+api/static/index_*.html
