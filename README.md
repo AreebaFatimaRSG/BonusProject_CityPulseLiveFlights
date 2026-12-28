@@ -1,6 +1,9 @@
 # City Pulse: Live Flights
 
 A data pipeline that collects live flight and weather data for the region around Pakistan, processes it through a message queue with several workers, and shows it on a live map.
+## Project Overview
+
+City Pulse is a real-time data engineering project that collects flight and weather data around Pakistan. It processes this data using RabbitMQ workers, stores it in PostgreSQL, and displays flight information on a live interactive map.
 
 ## Architecture
 
@@ -21,6 +24,9 @@ Monitoring: workers, RabbitMQ and Pushgateway --> Prometheus --> Grafana
 ## Tools
 
 Docker Compose, Python, RabbitMQ, PostgreSQL, Redis, FastAPI, Leaflet, Prometheus, Pushgateway, Grafana.
+## Why This Project Matters
+
+City Pulse demonstrates how real-time data pipelines work in practical scenarios. It helps process flight data efficiently, prevents duplicate records, handles failed messages, and provides live visualization. It also demonstrates distributed processing, API development, database management, and system monitoring.
 
 ## Project structure
 
@@ -101,3 +107,9 @@ docker compose stop
 - The congestion alert is shown only on the map page, not in Prometheus.
 - `batches_failed_total` counts every failed attempt, not only dead-lettered batches.
 - `WorkerDown` expects 4 workers and does not fire if all workers are down.
+  ## Future Improvements
+
+- Improve flight coverage across the region.
+- Add more weather details to the dashboard.
+- Introduce additional monitoring alerts.
+- Improve airport filtering and map visualization.
